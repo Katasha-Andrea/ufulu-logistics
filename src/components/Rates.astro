@@ -14,7 +14,8 @@ import car3 from '../assets/nissan-van.jpg';
     <Image src={car3} alt="" class="slideshow-img absolute inset-0 w-full h-full object-cover" />
     <Image src={interior1} alt="" class="slideshow-img absolute inset-0 w-full h-full object-cover" />
     
-    <div class="absolute inset-0 bg-deep-blue/90 md:bg-deep-blue/85"></div>
+    <!-- Overlay adjusted for mobile visibility -->
+    <div class="absolute inset-0 bg-deep-blue/85 md:bg-deep-blue/90 backdrop-blur-[2px]"></div>
   </div>
 
   <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,7 +54,7 @@ import car3 from '../assets/nissan-van.jpg';
       </table>
     </div>
     
-    <div class="mt-6 md:mt-8 text-center text-xs sm:text-sm text-cloud/60 reveal-up px-2">
+    <div class="mt-6 md:mt-8 text-center text-xs sm:text-sm text-cloud/80 reveal-up px-2">
       <p>All prices are per day and exclude fuel. Delivery available at a flat fee of K150. <br/> Rates are for hatchback vehicles (Honda Fit, Mazda Demio). For the Nissan Van, please enquire.</p>
     </div>
 

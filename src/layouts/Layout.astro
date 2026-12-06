@@ -12,7 +12,7 @@ import FloatingContact from '../components/FloatingContact.astro';
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ufulu Logistics & Car Rental</title>
 </head>
-<body class="relative">
+<body class="relative pb-16 md:pb-0">
   
   <div id="cursor-spotlight" class="pointer-events-none fixed inset-0 z-50 opacity-0 transition-opacity duration-300 hidden md:block" style="background: radial-gradient(600px circle at var(--x) var(--y), rgba(0, 71, 138, 0.08), transparent 40%);"></div>
 
@@ -30,7 +30,6 @@ import FloatingContact from '../components/FloatingContact.astro';
 
     gsap.registerPlugin(ScrollTrigger);
 
-    // 1. Lenis Smooth Scroll
     const lenis = new Lenis();
     function raf(time: number) {
       lenis.raf(time);
@@ -42,14 +41,12 @@ import FloatingContact from '../components/FloatingContact.astro';
     gsap.ticker.add((time) => { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
 
-    // 2. Handle Anchor Links Safely (Prevents hijacking external links)
     document.addEventListener('click', (e) => {
       const target = e.target as HTMLElement;
       const anchor = target.closest('a');
       if (!anchor) return;
 
       const href = anchor.getAttribute('href');
-      // Only intercept if it starts with '#' and isn't just '#'
       if (href && href.startsWith('#') && href !== '#') {
         e.preventDefault();
         const targetElement = document.querySelector(href);
@@ -59,19 +56,17 @@ import FloatingContact from '../components/FloatingContact.astro';
       }
     });
 
-    // 3. Scroll Reveal
     const revealElements = document.querySelectorAll('.reveal-up');
     revealElements.forEach((el) => {
       gsap.fromTo(el, 
-        { y: 50, opacity: 0 }, 
+        { y: 30, opacity: 0 }, 
         {
           y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+          scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' }
         }
       );
     });
 
-    // 4. Magnetic Buttons
     const magneticBtns = document.querySelectorAll<HTMLElement>('.magnetic-btn');
     magneticBtns.forEach((btn) => {
       btn.addEventListener('mousemove', (e: MouseEvent) => {
@@ -85,7 +80,6 @@ import FloatingContact from '../components/FloatingContact.astro';
       });
     });
 
-    // 5. Cursor Spotlight
     const spotlight = document.getElementById('cursor-spotlight');
     window.addEventListener('mousemove', (e: MouseEvent) => {
       if (spotlight) {
@@ -95,53 +89,33 @@ import FloatingContact from '../components/FloatingContact.astro';
       }
     });
 
-    // 6. Tilt Cards
     const tiltCards = document.querySelectorAll<HTMLElement>('.tilt-card');
     tiltCards.forEach((card) => {
-      if (window.matchMedia('(pointer: coarse)').matches) return;
-
-      card.addEventListener('mousemove', (e: MouseEvent) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = ((y - centerY) / centerY) * -10; 
-        const rotateY = ((x - centerX) / centerX) * 10;
-
-        gsap.to(card, {
-          rotateX: rotateX,
-          rotateY: rotateY,
-          transformPerspective: 1000,
-          duration: 0.3,
-          ease: "power2.out"
+      // Desktop hover tilt
+      if (!window.matchMedia('(pointer: coarse)').matches) {
+        card.addEventListener('mousemove', (e: MouseEvent) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -10; 
+          const rotateY = ((x - centerX) / centerX) * 10;
+          gsap.to(card, { rotateX: rotateX, rotateY: rotateY, transformPerspective: 1000, duration: 0.3, ease: "power2.out" });
         });
-      });
-
-      card.addEventListener('mouseleave', () => {
-        gsap.to(card, {
-          rotateX: 0,
-          rotateY: 0,
-          duration: 0.5,
-          ease: "elastic.out(1, 0.3)"
+        card.addEventListener('mouseleave', () => {
+          gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
         });
-      });
+      }
     });
 
-    // 7. Background Slideshow
     const slideshowContainers = document.querySelectorAll('.slideshow-container');
-
     slideshowContainers.forEach(container => {
       const images = container.querySelectorAll('.slideshow-img');
       if (images.length < 2) return;
-
       gsap.set(images, { opacity: 0 });
       gsap.set(images[0], { opacity: 1 });
-
       let currentIndex = 0;
-
       setInterval(() => {
         const nextIndex = (currentIndex + 1) % images.length;
         gsap.to(images[currentIndex], { opacity: 0, duration: 1.5, ease: "power2.inOut" });
