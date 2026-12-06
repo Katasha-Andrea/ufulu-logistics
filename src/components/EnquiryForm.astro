@@ -1,0 +1,271 @@
+---
+// No imports needed
+---
+<section id="enquire" class="py-24 bg-cloud relative">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+      <h2 class="text-4xl md:text-5xl font-heading text-deep-blue mb-4">Book Your Vehicle</h2>
+      <p class="text-lg text-gray-600">Fill out the form below to request a booking. We will confirm availability and final pricing via WhatsApp or phone.</p>
+    </div>
+
+    <div id="success-message" class="hidden bg-white rounded-2xl shadow-xl p-8 text-center border-t-4 border-green-500">
+      <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+      </div>
+      <h3 class="text-3xl font-heading text-deep-blue mb-2">Enquiry Received!</h3>
+      <p class="text-gray-600 mb-6">Thank you, <span id="success-name" class="font-bold"></span>. Your reference number is:</p>
+      <div class="bg-cloud py-4 px-8 rounded-lg inline-block mb-8">
+        <span id="success-ref" class="text-2xl font-heading text-logo-red tracking-widest"></span>
+      </div>
+      <p class="text-gray-600 mb-8">We have received your request. To speed things up, you can send us a message on WhatsApp right now with your reference number.</p>
+      <a id="success-whatsapp" href="javascript:void(0)" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 px-8 rounded-lg transition-colors">
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <div id="form-container" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 reveal-up">
+      <form id="enquiry-form" class="space-y-6">
+        
+        <input type="text" name="website" id="website" class="hidden" tabindex="-1" autocomplete="off" />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="name" class="block text-sm font-bold text-deep-blue mb-2">Full Name *</label>
+            <input type="text" id="name" name="name" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" placeholder="John Doe" />
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-bold text-deep-blue mb-2">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" placeholder="+260 97 123 4567" />
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-bold text-deep-blue mb-2">Email Address (Optional)</label>
+          <input type="email" id="email" name="email" class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" placeholder="john@example.com" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="vehicle" class="block text-sm font-bold text-deep-blue mb-2">Vehicle *</label>
+            <select id="vehicle" name="vehicle" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue">
+              <option value="honda_fit">Honda Fit (K600/day)</option>
+              <option value="mazda_demio">Mazda Demio (K600/day)</option>
+              <option value="nissan_van">Nissan Van (Enquire)</option>
+            </select>
+          </div>
+          <div>
+            <label for="trip_type" class="block text-sm font-bold text-deep-blue mb-2">Trip Type *</label>
+            <select id="trip_type" name="trip_type" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue">
+              <option value="local">Local (Lusaka)</option>
+              <option value="out_of_town">Out of Town</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="pickup_date" class="block text-sm font-bold text-deep-blue mb-2">Pick-up Date & Time *</label>
+            <input type="datetime-local" id="pickup_date" name="pickup_date" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" />
+          </div>
+          <div>
+            <label for="return_date" class="block text-sm font-bold text-deep-blue mb-2">Return Date & Time *</label>
+            <input type="datetime-local" id="return_date" name="return_date" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" />
+          </div>
+        </div>
+
+        <div id="estimator-box" class="hidden bg-logo-blue/10 border border-logo-blue/20 rounded-lg p-4 flex justify-between items-center">
+          <div>
+            <p class="text-sm text-deep-blue font-bold">Estimated Total</p>
+            <p id="estimator-days" class="text-xs text-gray-600">0 days</p>
+          </div>
+          <div class="text-right">
+            <p id="estimator-total" class="text-2xl font-heading text-logo-blue">K0</p>
+            <p class="text-xs text-gray-500">Final price confirmed by Ufulu</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="notes" class="block text-sm font-bold text-deep-blue mb-2">Notes / Special Requests</label>
+          <textarea id="notes" name="notes" rows="3" class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" placeholder="Any additional information..."></textarea>
+        </div>
+
+        <div class="flex items-start">
+          <input type="checkbox" id="consent" name="consent" required class="mt-1 mr-3 w-5 h-5 text-logo-blue rounded focus:ring-logo-blue" />
+          <label for="consent" class="text-sm text-gray-600">
+            I consent to Ufulu Logistics storing my details to process this enquiry. I have read the <a href="/privacy" class="text-logo-blue hover:underline">Privacy Policy</a> and <a href="/terms" class="text-logo-blue hover:underline">Terms & Conditions</a>. *
+          </label>
+        </div>
+
+        <div>
+          <button type="submit" id="submit-btn" class="magnetic-btn w-full bg-logo-red hover:bg-red-700 text-white font-bold py-4 rounded-lg transition-colors text-lg flex justify-center items-center gap-2">
+            <span id="btn-text">Submit Enquiry</span>
+            <svg id="btn-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+          </button>
+        </div>
+        
+        <p class="text-center text-xs text-gray-500 mt-4">By submitting, you agree to our Terms & Conditions. Minimum hire is 2 days.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const vehicleSelect = document.getElementById('vehicle') as HTMLSelectElement;
+    const tripTypeSelect = document.getElementById('trip_type') as HTMLSelectElement;
+    const pickupDateInput = document.getElementById('pickup_date') as HTMLInputElement;
+    const returnDateInput = document.getElementById('return_date') as HTMLInputElement;
+    const estimatorBox = document.getElementById('estimator-box');
+    const estimatorDays = document.getElementById('estimator-days');
+    const estimatorTotal = document.getElementById('estimator-total');
+    
+    const errorBox = document.createElement('div');
+    errorBox.className = 'hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6';
+    errorBox.innerHTML = '<strong class="font-bold">Error:</strong> <span class="block sm:inline" id="error-text"></span>';
+    const formElement = document.getElementById('enquiry-form');
+    formElement?.parentNode?.insertBefore(errorBox, formElement);
+
+    function calculateEstimate() {
+      if (!pickupDateInput.value || !returnDateInput.value) return;
+
+      const pickup = new Date(pickupDateInput.value);
+      const returnDate = new Date(returnDateInput.value);
+
+      if (returnDate <= pickup) {
+        estimatorBox?.classList.add('hidden');
+        return;
+      }
+
+      const diffTime = returnDate.getTime() - pickup.getTime();
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      if (diffDays < 2) {
+        estimatorDays!.textContent = "Minimum 2 days required";
+        estimatorTotal!.textContent = "Invalid Dates";
+        estimatorBox?.classList.remove('hidden');
+        return;
+      }
+
+      const vehicle = vehicleSelect.value;
+      const tripType = tripTypeSelect.value;
+
+      if (vehicle === 'nissan_van') {
+        estimatorDays!.textContent = `${diffDays} days`;
+        estimatorTotal!.textContent = "Enquire";
+        estimatorBox?.classList.remove('hidden');
+        return;
+      }
+
+      let localRate = 600;
+      let outOfTownRate = 1000;
+
+      if (diffDays >= 30) {
+        localRate = 500;
+        outOfTownRate = 800;
+      } else if (diffDays >= 14) {
+        localRate = 550;
+        outOfTownRate = 900;
+      }
+
+      const rate = tripType === 'local' ? localRate : outOfTownRate;
+      const total = rate * diffDays;
+
+      estimatorDays!.textContent = `${diffDays} days @ K${rate}/day`;
+      estimatorTotal!.textContent = `K${total.toLocaleString()}`;
+      estimatorBox?.classList.remove('hidden');
+    }
+
+    vehicleSelect?.addEventListener('change', calculateEstimate);
+    tripTypeSelect?.addEventListener('change', calculateEstimate);
+    pickupDateInput?.addEventListener('change', calculateEstimate);
+    returnDateInput?.addEventListener('change', calculateEstimate);
+
+    const fleetButtons = document.querySelectorAll('.fleet-book-btn');
+    fleetButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const vehicleId = btn.getAttribute('data-vehicle');
+        if (vehicleId && vehicleSelect) {
+          vehicleSelect.value = vehicleId;
+          calculateEstimate(); 
+        }
+      });
+    });
+
+    const form = document.getElementById('enquiry-form') as HTMLFormElement;
+    const successMessage = document.getElementById('success-message');
+    const formContainer = document.getElementById('form-container');
+    const successName = document.getElementById('success-name');
+    const successRef = document.getElementById('success-ref');
+    const successWhatsapp = document.getElementById('success-whatsapp') as HTMLAnchorElement;
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+    const btnText = document.getElementById('btn-text');
+    const btnSpinner = document.getElementById('btn-spinner');
+    const errorText = document.getElementById('error-text');
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      errorBox.classList.add('hidden');
+
+      const honeypot = document.getElementById('website') as HTMLInputElement;
+      if (honeypot.value !== "") return;
+
+      submitBtn.disabled = true;
+      btnText!.textContent = "Submitting...";
+      btnSpinner!.classList.remove('hidden');
+
+      const totalText = estimatorTotal?.textContent?.replace(/[^0-9]/g, '');
+      const estimatedTotal = totalText ? parseInt(totalText) : 0;
+
+      const formData = new FormData(form);
+      const payload = {
+        name: formData.get('name') as string,
+        phone: formData.get('phone') as string,
+        email: formData.get('email') as string,
+        vehicle: formData.get('vehicle') as string,
+        trip_type: formData.get('trip_type') as string,
+        pickup_date: formData.get('pickup_date') as string,
+        return_date: formData.get('return_date') as string,
+        estimatedTotal: estimatedTotal,
+        notes: formData.get('notes') as string,
+        consent: formData.get('consent') ? 'true' : '',
+        turnstileToken: "1x0000000000000000000000000000000AA"
+      };
+
+      try {
+        const res = await fetch('/api/enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Submission failed');
+        }
+
+        const ref = data.reference;
+        successName!.textContent = payload.name;
+        successRef!.textContent = ref;
+
+        const waMessage = encodeURIComponent(
+          `Hello Ufulu Logistics, I just submitted an enquiry.\n\nRef: ${ref}\nName: ${payload.name}\nPhone: ${payload.phone}\nVehicle: ${payload.vehicle}\nTrip: ${payload.trip_type}\nPickup: ${payload.pickup_date}\nReturn: ${payload.return_date}`
+        );
+        
+        successWhatsapp.href = `https://api.whatsapp.com/send?phone=260773397338&text=${waMessage}`;
+
+        formContainer?.classList.add('hidden');
+        successMessage?.classList.remove('hidden');
+        document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' });
+
+      } catch (error: any) {
+        if(errorText) errorText.textContent = error.message || 'Something went wrong. Please try again.';
+        errorBox.classList.remove('hidden');
+        
+        submitBtn.disabled = false;
+        btnText!.textContent = "Submit Enquiry";
+        btnSpinner!.classList.add('hidden');
+      }
+    });
+  </script>
+</section>

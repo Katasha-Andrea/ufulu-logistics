@@ -1,0 +1,25 @@
+---
+import logoImg from '../assets/logo.jpg';
+---
+
+<header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <a href="/" class="flex-shrink-0 flex items-center gap-2">
+      <img src={logoImg.src} alt="Ufulu Logistics" class="h-14 w-auto object-contain" />
+    </a>
+    <nav class="hidden md:flex space-x-8 items-center font-medium text-deep-blue">
+      <a href="/fleet" class="hover:text-logo-red transition-colors">Fleet</a>
+      <a href="/rates" class="hover:text-logo-red transition-colors">Rates</a>
+      <a href="/logistics" class="hover:text-logo-red transition-colors">Logistics</a>
+      <a href="/contact" class="hover:text-logo-red transition-colors">Contact</a>
+    </nav>
+    <div class="hidden md:flex items-center gap-4">
+      <a href="https://wa.me/260773397338?text=Hello%20Ufulu%20Logistics" target="_blank" class="bg-logo-blue hover:bg-deep-blue text-white px-5 py-2.5 rounded-lg font-bold flex items-center gap-2 transition-colors magnetic-btn">
+        WhatsApp
+      </a>
+    </div>
+    <button class="md:hidden text-deep-blue p-2">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+    </button>
+  </div>
+</header>

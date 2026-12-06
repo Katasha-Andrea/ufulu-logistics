@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+// Ensure your red Honda image is named exactly: honda-red.jpg
+import heroImg from '../assets/honda-red.jpg';
+---
+
+<section class="relative w-full bg-white pt-20 pb-32 md:pb-40 overflow-hidden">
+  <div class="absolute inset-0 w-full h-full">
+    <Image src={heroImg} alt="Ufulu fleet" class="w-full h-full object-cover object-center" loading="eager" />
+    <div class="absolute inset-0 bg-gradient-to-r from-deep-blue/90 to-transparent"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center min-h-[500px]">
+    <h1 class="text-5xl md:text-7xl font-heading text-white tracking-tight leading-none mb-6">
+      QUALITY CARS.<br/>
+      <span class="text-logo-red">SMART PRICES.</span>
+    </h1>
+    <p class="text-xl text-cloud max-w-lg mb-8">Car hire in Lusaka from K600 a day. Self-drive and logistics, always open.</p>
+  </div>
+
+  <div id="book" class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 z-10">
+    <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+      <form class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div>
+          <label class="block text-sm font-bold text-deep-blue mb-1">Pick-up Date</label>
+          <input type="date" class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none" required />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-deep-blue mb-1">Return Date</label>
+          <input type="date" class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none" required />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-deep-blue mb-1">Trip Type</label>
+          <select class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none">
+            <option value="local">Local (Lusaka)</option>
+            <option value="out_of_town">Out of Town</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" class="magnetic-btn w-full bg-logo-blue hover:bg-deep-blue text-white font-bold py-3 px-4 rounded-lg transition-colors">
+            Show Cars
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

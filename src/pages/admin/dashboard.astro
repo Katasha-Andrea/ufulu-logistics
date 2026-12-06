@@ -1,0 +1,177 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { db } from '../../db';
+import { enquiries, sessions } from '../../db/schema';
+import { desc, eq } from 'drizzle-orm';
+
+export const prerender = false;
+
+const sessionId = Astro.cookies.get('admin_session')?.value;
+if (!sessionId) return Astro.redirect('/admin/login');
+
+const [session] = await db.select().from(sessions).where(eq(sessions.id, sessionId));
+if (!session || session.expiresAt < new Date()) {
+  Astro.cookies.delete('admin_session');
+  return Astro.redirect('/admin/login');
+}
+
+const allEnquiries = await db.select().from(enquiries).orderBy(desc(enquiries.createdAt));
+
+const totalEnquiries = allEnquiries.length;
+const confirmedEnquiries = allEnquiries.filter(e => e.status === 'Confirmed' || e.status === 'Closed');
+const potentialIncome = allEnquiries.reduce((sum, e) => sum + (e.estimatedTotal || 0), 0);
+const confirmedIncome = confirmedEnquiries.reduce((sum, e) => sum + (e.estimatedTotal || 0), 0);
+
+const formatK = (num: number) => `K${num.toLocaleString()}`;
+---
+
+<Layout>
+  <section class="py-12 bg-cloud min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-heading text-deep-blue">Admin Dashboard</h1>
+        <button id="logout-btn" class="text-sm font-bold bg-white px-4 py-2 rounded-lg shadow-sm text-logo-red hover:bg-red-50 transition-colors">Log Out</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <p class="text-sm font-bold text-gray-500 mb-1">Total Enquiries</p>
+          <p class="text-3xl font-heading text-deep-blue">{totalEnquiries}</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <p class="text-sm font-bold text-gray-500 mb-1">Potential Income</p>
+          <p class="text-3xl font-heading text-logo-blue">{formatK(potentialIncome)}</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+          <p class="text-sm font-bold text-gray-500 mb-1">Confirmed Income</p>
+          <p class="text-3xl font-heading text-green-600">{formatK(confirmedIncome)}</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-deep-blue text-white">
+                <th class="p-4 font-heading">Ref / Date</th>
+                <th class="p-4 font-heading">Customer</th>
+                <th class="p-4 font-heading">Booking Details</th>
+                <th class="p-4 font-heading">Est. Total</th>
+                <th class="p-4 font-heading">Status</th>
+                <th class="p-4 font-heading text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {allEnquiries.map((enq) => (
+                <tr class="border-b border-gray-100 hover:bg-cloud/50 transition-colors">
+                  
+                  <td class="p-4">
+                    <p class="font-bold text-logo-blue">{enq.reference}</p>
+                    <p class="text-xs text-gray-500">{new Date(enq.createdAt).toLocaleDateString()}</p>
+                  </td>
+                  
+                  <td class="p-4">
+                    <p class="font-bold text-deep-blue">{enq.name}</p>
+                    <p class="text-sm">{enq.phone}</p>
+                    {enq.email && <p class="text-xs text-gray-500">{enq.email}</p>}
+                  </td>
+
+                  <td class="p-4 text-sm">
+                    <p class="font-bold capitalize">{enq.vehicle.replace('_', ' ')} ({enq.tripType.replace('_', ' ')})</p>
+                    <p class="text-gray-600">
+                      {new Date(enq.pickupDate).toLocaleDateString()} to {new Date(enq.returnDate).toLocaleDateString()}
+                    </p>
+                    {enq.notes && (
+                      <div class="mt-1 group relative inline-block">
+                        <span class="text-xs text-logo-red underline cursor-help">View Notes</span>
+                        <div class="hidden group-hover:block absolute z-10 w-48 p-2 bg-deep-blue text-white text-xs rounded shadow-lg top-full left-0 mt-1">
+                          {enq.notes}
+                        </div>
+                      </div>
+                    )}
+                  </td>
+
+                  <td class="p-4">
+                    <p class="font-bold text-deep-blue">{enq.estimatedTotal ? formatK(enq.estimatedTotal) : 'Enquire'}</p>
+                  </td>
+
+                  <td class="p-4">
+                    <select 
+                      data-id={enq.id} 
+                      class="status-select text-sm font-bold rounded-full px-3 py-1 outline-none cursor-pointer border
+                        ${enq.status === 'New' ? 'bg-yellow-100 text-yellow-700 border-yellow-200' : ''}
+                        ${enq.status === 'Contacted' ? 'bg-blue-100 text-blue-700 border-blue-200' : ''}
+                        ${enq.status === 'Confirmed' ? 'bg-green-100 text-green-700 border-green-200' : ''}
+                        ${enq.status === 'Closed' ? 'bg-gray-100 text-gray-700 border-gray-200' : ''}
+                      "
+                    >
+                      <option value="New" selected={enq.status === 'New'}>New</option>
+                      <option value="Contacted" selected={enq.status === 'Contacted'}>Contacted</option>
+                      <option value="Confirmed" selected={enq.status === 'Confirmed'}>Confirmed</option>
+                      <option value="Closed" selected={enq.status === 'Closed'}>Closed</option>
+                    </select>
+                  </td>
+
+                  <td class="p-4 text-center">
+                    <a 
+                      href={`https://wa.me/${enq.phone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hello ${enq.name}, this is Ufulu Logistics regarding your booking enquiry (${enq.reference}). We have your vehicle ready for your dates. Let us know when you would like to finalize the booking!`)}`} 
+                      target="_blank"
+                      class="inline-flex items-center justify-center p-2 bg-[#25D366] text-white rounded-lg hover:bg-[#1ebe5d] transition-colors shadow-sm"
+                      title="Message on WhatsApp"
+                    >
+                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    </a>
+                  </td>
+                </tr>
+              ))}
+              
+              {allEnquiries.length === 0 && (
+                <tr>
+                  <td colspan="6" class="p-8 text-center text-gray-500">No enquiries found.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('logout-btn')?.addEventListener('click', async () => {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      window.location.href = '/admin/login';
+    });
+
+    document.querySelectorAll('.status-select').forEach((select) => {
+      select.addEventListener('change', async (e) => {
+        const target = e.target as HTMLSelectElement;
+        const id = target.getAttribute('data-id');
+        const status = target.value;
+
+        target.className = 'status-select text-sm font-bold rounded-full px-3 py-1 outline-none cursor-pointer border';
+        if (status === 'New') target.classList.add('bg-yellow-100', 'text-yellow-700', 'border-yellow-200');
+        if (status === 'Contacted') target.classList.add('bg-blue-100', 'text-blue-700', 'border-blue-200');
+        if (status === 'Confirmed') target.classList.add('bg-green-100', 'text-green-700', 'border-green-200');
+        if (status === 'Closed') target.classList.add('bg-gray-100', 'text-gray-700', 'border-gray-200');
+
+        try {
+          const res = await fetch('/api/admin/update-status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, status })
+          });
+          
+          if (!res.ok) throw new Error('Update failed');
+          
+          window.location.reload(); 
+          
+        } catch (err) {
+          alert('Failed to update status. Please try again.');
+          window.location.reload();
+        }
+      });
+    });
+  </script>
+</Layout>

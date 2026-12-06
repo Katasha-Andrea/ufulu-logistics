@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Archivo Black", sans-serif;
+  --font-body: "Archivo", sans-serif;
+
+  --color-logo-red: #EE0000;
+  --color-logo-blue: #00478A;
+  --color-deep-blue: #00264D;
+  --color-black: #111111;
+  --color-cloud: #F3F4F8;
+  --color-white: #FFFFFF;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cloud);
+  color: var(--color-black);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-heading);
+}

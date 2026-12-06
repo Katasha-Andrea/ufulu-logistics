@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import lineup from '../assets/fleet-lineup.jpg';
+import interior1 from '../assets/interior-1.jpg';
+import interior2 from '../assets/interior-2.jpg';
+import car3 from '../assets/nissan-van.jpg';
+---
+
+<section class="py-24 relative overflow-hidden">
+  
+  <!-- Background Slideshow -->
+  <div class="slideshow-container absolute inset-0 z-0">
+    <Image src={lineup} alt="" class="slideshow-img absolute inset-0 w-full h-full object-cover" />
+    <Image src={interior2} alt="" class="slideshow-img absolute inset-0 w-full h-full object-cover" />
+    <Image src={car3} alt="" class="slideshow-img absolute inset-0 w-full h-full object-cover" />
+    <Image src={interior1} alt="" class="slideshow-img absolute inset-0 w-full h-full object-cover" />
+    
+    <!-- Overlay: 85% opacity for the dark theme -->
+    <div class="absolute inset-0 bg-deep-blue/85"></div>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+      <h2 class="text-4xl md:text-5xl font-heading text-white mb-4">Simple, Honest Pricing</h2>
+      <p class="text-lg text-cloud/80">Rates effective 1 May 2026. Minimum hire period is 2 days.</p>
+    </div>
+
+    <div class="overflow-x-auto shadow-2xl rounded-2xl border border-white/10 reveal-up">
+      <table class="w-full text-left border-collapse bg-deep-blue/50 backdrop-blur-md">
+        <thead>
+          <tr class="bg-logo-blue text-white">
+            <th class="p-6 font-heading text-lg border-b border-white/10">Hire Length</th>
+            <th class="p-6 font-heading text-lg border-b border-white/10 text-center">Local (Lusaka)</th>
+            <th class="p-6 font-heading text-lg border-b border-white/10 text-center">Out of Town</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-white/10 hover:bg-white/5 transition-colors">
+            <td class="p-6 font-bold text-white text-lg">Standard Daily <span class="block text-sm font-normal text-cloud/60 mt-1">2 to 13 days</span></td>
+            <td class="p-6 text-center text-2xl font-heading text-logo-red">K600</td>
+            <td class="p-6 text-center text-2xl font-heading text-logo-red">K1,000</td>
+          </tr>
+          <tr class="border-b border-white/10 hover:bg-white/5 transition-colors">
+            <td class="p-6 font-bold text-white text-lg">14-Day Rate <span class="block text-sm font-normal text-cloud/60 mt-1">14 to 29 days</span></td>
+            <td class="p-6 text-center text-2xl font-heading text-white">K550</td>
+            <td class="p-6 text-center text-2xl font-heading text-white">K900</td>
+          </tr>
+          <tr class="hover:bg-white/5 transition-colors">
+            <td class="p-6 font-bold text-white text-lg">30-Day Rate <span class="block text-sm font-normal text-cloud/60 mt-1">30 days or more</span></td>
+            <td class="p-6 text-center text-2xl font-heading text-white">K500</td>
+            <td class="p-6 text-center text-2xl font-heading text-white">K800</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="mt-8 text-center text-sm text-cloud/60 reveal-up">
+      <p>All prices are per day and exclude fuel. Delivery available at a flat fee of K150. <br/> Rates are for hatchback vehicles (Honda Fit, Mazda Demio). For the Nissan Van, please enquire.</p>
+    </div>
+
+  </div>
+</section>
