@@ -1,110 +1,110 @@
 ---
 // No imports needed
 ---
-<section id="enquire" class="py-24 bg-cloud relative">
+<section id="enquire" class="py-16 md:py-24 bg-cloud relative">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     
-    <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
-      <h2 class="text-4xl md:text-5xl font-heading text-deep-blue mb-4">Book Your Vehicle</h2>
-      <p class="text-lg text-gray-600">Fill out the form below to request a booking. We will confirm availability and final pricing via WhatsApp or phone.</p>
+    <div class="text-center max-w-2xl mx-auto mb-8 md:mb-12 reveal-up">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading text-deep-blue mb-3 md:mb-4">Book Your Vehicle</h2>
+      <p class="text-sm sm:text-lg text-gray-600">Fill out the form below to request a booking. We will confirm availability and final pricing via WhatsApp or phone.</p>
     </div>
 
-    <div id="success-message" class="hidden bg-white rounded-2xl shadow-xl p-8 text-center border-t-4 border-green-500">
-      <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+    <div id="success-message" class="hidden bg-white rounded-2xl shadow-xl p-6 md:p-8 text-center border-t-4 border-green-500">
+      <div class="w-16 h-16 md:w-20 md:h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
+        <svg class="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
       </div>
-      <h3 class="text-3xl font-heading text-deep-blue mb-2">Enquiry Received!</h3>
-      <p class="text-gray-600 mb-6">Thank you, <span id="success-name" class="font-bold"></span>. Your reference number is:</p>
-      <div class="bg-cloud py-4 px-8 rounded-lg inline-block mb-8">
-        <span id="success-ref" class="text-2xl font-heading text-logo-red tracking-widest"></span>
+      <h3 class="text-2xl md:text-3xl font-heading text-deep-blue mb-2">Enquiry Received!</h3>
+      <p class="text-sm md:text-base text-gray-600 mb-4 md:mb-6">Thank you, <span id="success-name" class="font-bold"></span>. Your reference number is:</p>
+      <div class="bg-cloud py-3 px-6 md:py-4 md:px-8 rounded-lg inline-block mb-6 md:mb-8">
+        <span id="success-ref" class="text-xl md:text-2xl font-heading text-logo-red tracking-widest"></span>
       </div>
-      <p class="text-gray-600 mb-8">We have received your request. To speed things up, you can send us a message on WhatsApp right now with your reference number.</p>
-      <a id="success-whatsapp" href="javascript:void(0)" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3 px-8 rounded-lg transition-colors">
+      <p class="text-sm md:text-base text-gray-600 mb-6 md:mb-8">We have received your request. To speed things up, you can send us a message on WhatsApp right now with your reference number.</p>
+      <a id="success-whatsapp" href="javascript:void(0)" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-2.5 md:py-3 px-6 md:px-8 rounded-lg transition-colors text-sm md:text-base">
         Chat on WhatsApp
       </a>
     </div>
 
-    <div id="form-container" class="bg-white rounded-2xl shadow-xl p-6 md:p-10 reveal-up">
-      <form id="enquiry-form" class="space-y-6">
+    <div id="form-container" class="bg-white rounded-2xl shadow-xl p-4 sm:p-6 md:p-10 reveal-up">
+      <form id="enquiry-form" class="space-y-4 md:space-y-6">
         
         <input type="text" name="website" id="website" class="hidden" tabindex="-1" autocomplete="off" />
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           <div>
-            <label for="name" class="block text-sm font-bold text-deep-blue mb-2">Full Name *</label>
-            <input type="text" id="name" name="name" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" placeholder="John Doe" />
+            <label for="name" class="block text-sm font-bold text-deep-blue mb-1 md:mb-2">Full Name *</label>
+            <input type="text" id="name" name="name" required class="w-full border-gray-300 rounded-lg p-2.5 md:p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue text-sm md:text-base" placeholder="John Doe" />
           </div>
           <div>
-            <label for="phone" class="block text-sm font-bold text-deep-blue mb-2">Phone Number *</label>
-            <input type="tel" id="phone" name="phone" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" placeholder="+260 97 123 4567" />
+            <label for="phone" class="block text-sm font-bold text-deep-blue mb-1 md:mb-2">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required class="w-full border-gray-300 rounded-lg p-2.5 md:p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue text-sm md:text-base" placeholder="+260 97 123 4567" />
           </div>
         </div>
 
         <div>
-          <label for="email" class="block text-sm font-bold text-deep-blue mb-2">Email Address (Optional)</label>
-          <input type="email" id="email" name="email" class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" placeholder="john@example.com" />
+          <label for="email" class="block text-sm font-bold text-deep-blue mb-1 md:mb-2">Email Address (Optional)</label>
+          <input type="email" id="email" name="email" class="w-full border-gray-300 rounded-lg p-2.5 md:p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue text-sm md:text-base" placeholder="john@example.com" />
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           <div>
-            <label for="vehicle" class="block text-sm font-bold text-deep-blue mb-2">Vehicle *</label>
-            <select id="vehicle" name="vehicle" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue">
+            <label for="vehicle" class="block text-sm font-bold text-deep-blue mb-1 md:mb-2">Vehicle *</label>
+            <select id="vehicle" name="vehicle" required class="w-full border-gray-300 rounded-lg p-2.5 md:p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue text-sm md:text-base">
               <option value="honda_fit">Honda Fit (K600/day)</option>
               <option value="mazda_demio">Mazda Demio (K600/day)</option>
               <option value="nissan_van">Nissan Van (Enquire)</option>
             </select>
           </div>
           <div>
-            <label for="trip_type" class="block text-sm font-bold text-deep-blue mb-2">Trip Type *</label>
-            <select id="trip_type" name="trip_type" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue">
+            <label for="trip_type" class="block text-sm font-bold text-deep-blue mb-1 md:mb-2">Trip Type *</label>
+            <select id="trip_type" name="trip_type" required class="w-full border-gray-300 rounded-lg p-2.5 md:p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue text-sm md:text-base">
               <option value="local">Local (Lusaka)</option>
               <option value="out_of_town">Out of Town</option>
             </select>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           <div>
-            <label for="pickup_date" class="block text-sm font-bold text-deep-blue mb-2">Pick-up Date & Time *</label>
-            <input type="datetime-local" id="pickup_date" name="pickup_date" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" />
+            <label for="pickup_date" class="block text-sm font-bold text-deep-blue mb-1 md:mb-2">Pick-up Date & Time *</label>
+            <input type="datetime-local" id="pickup_date" name="pickup_date" required class="w-full border-gray-300 rounded-lg p-2.5 md:p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue text-sm md:text-base" />
           </div>
           <div>
-            <label for="return_date" class="block text-sm font-bold text-deep-blue mb-2">Return Date & Time *</label>
-            <input type="datetime-local" id="return_date" name="return_date" required class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" />
+            <label for="return_date" class="block text-sm font-bold text-deep-blue mb-1 md:mb-2">Return Date & Time *</label>
+            <input type="datetime-local" id="return_date" name="return_date" required class="w-full border-gray-300 rounded-lg p-2.5 md:p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue text-sm md:text-base" />
           </div>
         </div>
 
-        <div id="estimator-box" class="hidden bg-logo-blue/10 border border-logo-blue/20 rounded-lg p-4 flex justify-between items-center">
+        <div id="estimator-box" class="hidden bg-logo-blue/10 border border-logo-blue/20 rounded-lg p-3 md:p-4 flex justify-between items-center">
           <div>
-            <p class="text-sm text-deep-blue font-bold">Estimated Total</p>
-            <p id="estimator-days" class="text-xs text-gray-600">0 days</p>
+            <p class="text-xs md:text-sm text-deep-blue font-bold">Estimated Total</p>
+            <p id="estimator-days" class="text-[10px] md:text-xs text-gray-600">0 days</p>
           </div>
           <div class="text-right">
-            <p id="estimator-total" class="text-2xl font-heading text-logo-blue">K0</p>
-            <p class="text-xs text-gray-500">Final price confirmed by Ufulu</p>
+            <p id="estimator-total" class="text-xl md:text-2xl font-heading text-logo-blue">K0</p>
+            <p class="text-[10px] md:text-xs text-gray-500">Final price confirmed by Ufulu</p>
           </div>
         </div>
 
         <div>
-          <label for="notes" class="block text-sm font-bold text-deep-blue mb-2">Notes / Special Requests</label>
-          <textarea id="notes" name="notes" rows="3" class="w-full border-gray-300 rounded-lg p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue" placeholder="Any additional information..."></textarea>
+          <label for="notes" class="block text-sm font-bold text-deep-blue mb-1 md:mb-2">Notes / Special Requests</label>
+          <textarea id="notes" name="notes" rows="3" class="w-full border-gray-300 rounded-lg p-2.5 md:p-3 bg-cloud outline-none focus:ring-2 focus:ring-logo-blue text-sm md:text-base" placeholder="Any additional information..."></textarea>
         </div>
 
         <div class="flex items-start">
-          <input type="checkbox" id="consent" name="consent" required class="mt-1 mr-3 w-5 h-5 text-logo-blue rounded focus:ring-logo-blue" />
-          <label for="consent" class="text-sm text-gray-600">
+          <input type="checkbox" id="consent" name="consent" required class="mt-1 mr-2 md:mr-3 w-4 h-4 md:w-5 md:h-5 text-logo-blue rounded focus:ring-logo-blue flex-shrink-0" />
+          <label for="consent" class="text-xs md:text-sm text-gray-600 leading-tight">
             I consent to Ufulu Logistics storing my details to process this enquiry. I have read the <a href="/privacy" class="text-logo-blue hover:underline">Privacy Policy</a> and <a href="/terms" class="text-logo-blue hover:underline">Terms & Conditions</a>. *
           </label>
         </div>
 
         <div>
-          <button type="submit" id="submit-btn" class="magnetic-btn w-full bg-logo-red hover:bg-red-700 text-white font-bold py-4 rounded-lg transition-colors text-lg flex justify-center items-center gap-2">
+          <button type="submit" id="submit-btn" class="magnetic-btn w-full bg-logo-red hover:bg-red-700 text-white font-bold py-3 md:py-4 rounded-lg transition-colors text-base md:text-lg flex justify-center items-center gap-2">
             <span id="btn-text">Submit Enquiry</span>
             <svg id="btn-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
           </button>
         </div>
         
-        <p class="text-center text-xs text-gray-500 mt-4">By submitting, you agree to our Terms & Conditions. Minimum hire is 2 days.</p>
+        <p class="text-center text-[10px] md:text-xs text-gray-500 mt-2 md:mt-4">By submitting, you agree to our Terms & Conditions. Minimum hire is 2 days.</p>
       </form>
     </div>
   </div>
@@ -119,7 +119,7 @@
     const estimatorTotal = document.getElementById('estimator-total');
     
     const errorBox = document.createElement('div');
-    errorBox.className = 'hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6';
+    errorBox.className = 'hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4 text-sm';
     errorBox.innerHTML = '<strong class="font-bold">Error:</strong> <span class="block sm:inline" id="error-text"></span>';
     const formElement = document.getElementById('enquiry-form');
     formElement?.parentNode?.insertBefore(errorBox, formElement);
@@ -203,7 +203,6 @@
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
       errorBox.classList.add('hidden');
 
       const honeypot = document.getElementById('website') as HTMLInputElement;
@@ -240,9 +239,7 @@
 
         const data = await res.json();
 
-        if (!res.ok) {
-          throw new Error(data.error || 'Submission failed');
-        }
+        if (!res.ok) throw new Error(data.error || 'Submission failed');
 
         const ref = data.reference;
         successName!.textContent = payload.name;
